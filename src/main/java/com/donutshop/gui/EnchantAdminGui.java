@@ -64,7 +64,7 @@ public final class EnchantAdminGui extends ChestGui {
 	private void loadCompatible() {
 		MinecraftServer server = DonutShopMod.server();
 		if (server == null) return;
-		Registry<Enchantment> registry = server.getRegistryManager().get(RegistryKeys.ENCHANTMENT);
+		Registry<Enchantment> registry = server.getRegistryManager().getOrThrow(RegistryKeys.ENCHANTMENT);
 		ItemStack sample = item.getDefaultStack();
 		for (Identifier id : registry.getIds()) {
 			Optional<? extends RegistryEntry<Enchantment>> opt = registry.getEntry(id);
