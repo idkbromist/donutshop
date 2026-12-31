@@ -1,16 +1,20 @@
 package com.donutshop.command;
 
+import com.donutshop.auction.AuctionManager;
 import com.donutshop.config.ItemCatalog;
 import com.donutshop.config.ShopConfig;
 import com.donutshop.economy.Economy;
 import com.donutshop.economy.Money;
+import com.donutshop.gui.AuctionGui;
 import com.donutshop.gui.EnchantAdminGui;
+import com.donutshop.gui.MailGui;
 import com.donutshop.gui.SellGui;
 import com.donutshop.gui.ShopMainGui;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -47,6 +51,31 @@ public final class ShopCommands {
 			SellGui.open(ctx.getSource().getPlayerOrThrow());
 			return 1;
 		}));
+
+		dispatcher.register(CommandManager.literal("ah")
+				.executes(ctx -> {
+					AuctionGui.open(ctx.getSource().getPlayerOrThrow());
+					return 1;
+				})
+				.then(CommandManager.literal("mail").executes(ctx -> {
+					MailGui.open(ctx.getSource().getPlayerOrThrow());
+					return 1;
+				}))
+				.then(CommandManager.literal("sell")
+						.then(CommandManager.argument("price", StringArgumentType.word()).executes(ctx -> {
+							ServerPlayerEntity player = ctx.getSource().getPlayerOrThrow();
+							long price = AuctionManager.parsePrice(StringArgumentType.getString(ctx, "price"));
+							if (price < 0) {
+								ctx.getSource().sendError(Text.literal("Price examples: 500, 25k, 700M (max 1T)"));
+								return 0;
+							}
+							return AuctionManager.list(player, ctx.getSource().getServer(), price) ? 1 : 0;
+						})))
+				.then(CommandManager.argument("query", StringArgumentType.greedyString()).executes(ctx -> {
+					AuctionGui.search(ctx.getSource().getPlayerOrThrow(),
+							StringArgumentType.getString(ctx, "query"));
+					return 1;
+				})));
 
 		dispatcher.register(balanceCommand("bal"));
 		dispatcher.register(balanceCommand("balance"));

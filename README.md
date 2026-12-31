@@ -34,6 +34,18 @@ the last release line that has them).
 
 In singleplayer, `/shopadmin` needs cheats enabled (or open to LAN with cheats).
 
+## Auction house
+| Command | What |
+|---|---|
+| `/ah` | player listings first, then up to 100 pages of simulated [NPC] listings |
+| `/ah <item>` | search, e.g. `/ah netherite sword` |
+| `/ah sell <price>` | list the held stack (`500`, `25k`, `700M`; max 1T) |
+| `/ah mail` | collect items that did not fit in your inventory |
+
+Settings are in `config/donutshop_ah.json` (restart to apply). Prices are estimates, not
+official Donut SMP data. `maxPriceMultiplier` is 0 by default, so simulated buyers pay
+any price (unlimited money); set e.g. 2.0 to limit them.
+
 ## Data
 * Config: `config/donutshop.json` (starting balance, trim/durability settings, blacklists,
   every item's category / buy / sell / enchants). Generated on first start.

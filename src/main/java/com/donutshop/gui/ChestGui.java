@@ -14,7 +14,7 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
 
 /**
- * A read-only 54-slot chest GUI built on the vanilla GenericContainerScreenHandler, so
+ * A read-only chest GUI built on the vanilla GenericContainerScreenHandler, so
  * unmodded clients can use it. Players can never take or place items; clicks on the top
  * inventory are routed to {@link #onTopClick}.
  */
@@ -22,7 +22,13 @@ public abstract class ChestGui extends GenericContainerScreenHandler {
 	protected final ServerPlayerEntity player;
 
 	protected ChestGui(int syncId, PlayerInventory playerInventory, ServerPlayerEntity player) {
-		super(ScreenHandlerType.GENERIC_9X6, syncId, playerInventory, new SimpleInventory(54), 6);
+		this(syncId, playerInventory, player, 6);
+	}
+
+	/** rows must be 3 or 6. */
+	protected ChestGui(int syncId, PlayerInventory playerInventory, ServerPlayerEntity player, int rows) {
+		super(rows == 3 ? ScreenHandlerType.GENERIC_9X3 : ScreenHandlerType.GENERIC_9X6,
+				syncId, playerInventory, new SimpleInventory(rows * 9), rows);
 		this.player = player;
 	}
 
@@ -35,7 +41,7 @@ public abstract class ChestGui extends GenericContainerScreenHandler {
 
 	@Override
 	public void onSlotClick(int slotIndex, int button, SlotActionType actionType, PlayerEntity clicker) {
-		if (slotIndex >= 0 && slotIndex < 54
+		if (slotIndex >= 0 && slotIndex < getInventory().size()
 				&& (actionType == SlotActionType.PICKUP || actionType == SlotActionType.QUICK_MOVE)) {
 			onTopClick(slotIndex, button, actionType);
 		}

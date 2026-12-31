@@ -1,10 +1,14 @@
 package com.donutshop;
 
+import com.donutshop.auction.AuctionConfig;
+import com.donutshop.auction.AuctionManager;
 import com.donutshop.command.ShopCommands;
 import com.donutshop.config.ShopConfig;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.server.MinecraftServer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -30,7 +34,12 @@ public class DonutShopMod implements ModInitializer {
 			server = s;
 			// Loaded after data packs/tags exist so items can be classified correctly.
 			ShopConfig.load();
+			AuctionConfig.load();
+			AuctionManager.reset();
 		});
+		ServerTickEvents.END_SERVER_TICK.register(AuctionManager::tick);
+		ServerPlayConnectionEvents.JOIN.register(
+				(handler, sender, s) -> AuctionManager.deliverNotices(handler.player, s));
 		ServerLifecycleEvents.SERVER_STOPPED.register(s -> server = null);
 		LOGGER.info("Donut Shop loaded.");
 	}
