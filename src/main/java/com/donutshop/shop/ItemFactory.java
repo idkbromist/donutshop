@@ -76,8 +76,8 @@ public final class ItemFactory {
 	private static void applyRandomTrim(ItemStack stack, Random random) {
 		MinecraftServer server = DonutShopMod.server();
 		if (server == null) return;
-		Registry<ArmorTrimPattern> patterns = server.getRegistryManager().get(RegistryKeys.TRIM_PATTERN);
-		Registry<ArmorTrimMaterial> materials = server.getRegistryManager().get(RegistryKeys.TRIM_MATERIAL);
+		Registry<ArmorTrimPattern> patterns = server.getRegistryManager().getOrThrow(RegistryKeys.TRIM_PATTERN);
+		Registry<ArmorTrimMaterial> materials = server.getRegistryManager().getOrThrow(RegistryKeys.TRIM_MATERIAL);
 		List<Identifier> patternIds = new ArrayList<>(patterns.getIds());
 		List<Identifier> materialIds = new ArrayList<>(materials.getIds());
 		if (patternIds.isEmpty() || materialIds.isEmpty()) return;
@@ -96,7 +96,7 @@ public final class ItemFactory {
 		if (enchants == null || enchants.isEmpty()) return;
 		MinecraftServer server = DonutShopMod.server();
 		if (server == null || !EnchantmentHelper.canHaveEnchantments(stack)) return;
-		Registry<Enchantment> registry = server.getRegistryManager().get(RegistryKeys.ENCHANTMENT);
+		Registry<Enchantment> registry = server.getRegistryManager().getOrThrow(RegistryKeys.ENCHANTMENT);
 
 		List<RegistryEntry<Enchantment>> applied = new ArrayList<>();
 		for (Map.Entry<String, Integer> en : enchants.entrySet()) {
