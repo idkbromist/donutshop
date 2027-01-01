@@ -46,6 +46,15 @@ Settings are in `config/donutshop_ah.json` (restart to apply). Prices are estima
 official Donut SMP data. `maxPriceMultiplier` is 0 by default, so simulated buyers pay
 any price (unlimited money); set e.g. 2.0 to limit them.
 
+## Orders
+| Command | What |
+|---|---|
+| `/orders` | simulated [NPC] buy orders; click one to deliver matching items |
+| `/orders <item>` | show orders for one item |
+| `/orders create <amount> <price each> <item>` | place your own order (money is taken up front) |
+
+NPC sellers only fill orders paying at least 80% of the estimated value.
+
 ## Data
 * Config: `config/donutshop.json` (starting balance, trim/durability settings, blacklists,
   every item's category / buy / sell / enchants). Generated on first start.

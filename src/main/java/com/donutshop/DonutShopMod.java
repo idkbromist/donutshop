@@ -2,6 +2,7 @@ package com.donutshop;
 
 import com.donutshop.auction.AuctionConfig;
 import com.donutshop.auction.AuctionManager;
+import com.donutshop.auction.OrderManager;
 import com.donutshop.command.ShopCommands;
 import com.donutshop.config.ShopConfig;
 import net.fabricmc.api.ModInitializer;
@@ -36,8 +37,10 @@ public class DonutShopMod implements ModInitializer {
 			ShopConfig.load();
 			AuctionConfig.load();
 			AuctionManager.reset();
+			OrderManager.reset();
 		});
 		ServerTickEvents.END_SERVER_TICK.register(AuctionManager::tick);
+		ServerTickEvents.END_SERVER_TICK.register(OrderManager::tick);
 		ServerPlayConnectionEvents.JOIN.register(
 				(handler, sender, s) -> AuctionManager.deliverNotices(handler.player, s));
 		ServerLifecycleEvents.SERVER_STOPPED.register(s -> server = null);

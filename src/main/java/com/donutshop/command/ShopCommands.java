@@ -1,6 +1,7 @@
 package com.donutshop.command;
 
 import com.donutshop.auction.AuctionManager;
+import com.donutshop.auction.OrderManager;
 import com.donutshop.config.ItemCatalog;
 import com.donutshop.config.ShopConfig;
 import com.donutshop.economy.Economy;
@@ -8,6 +9,7 @@ import com.donutshop.economy.Money;
 import com.donutshop.gui.AuctionGui;
 import com.donutshop.gui.EnchantAdminGui;
 import com.donutshop.gui.MailGui;
+import com.donutshop.gui.OrdersGui;
 import com.donutshop.gui.SellGui;
 import com.donutshop.gui.ShopMainGui;
 import com.mojang.brigadier.CommandDispatcher;
@@ -74,6 +76,38 @@ public final class ShopCommands {
 				.then(CommandManager.argument("query", StringArgumentType.greedyString()).executes(ctx -> {
 					AuctionGui.search(ctx.getSource().getPlayerOrThrow(),
 							StringArgumentType.getString(ctx, "query"));
+					return 1;
+				})));
+
+		dispatcher.register(CommandManager.literal("orders")
+				.executes(ctx -> {
+					OrdersGui.open(ctx.getSource().getPlayerOrThrow());
+					return 1;
+				})
+				.then(CommandManager.literal("create")
+						.then(CommandManager.argument("amount", IntegerArgumentType.integer(1, 2304))
+								.then(CommandManager.argument("price", StringArgumentType.word())
+										.then(CommandManager.argument("item", StringArgumentType.greedyString())
+												.executes(ctx -> {
+													long price = AuctionManager.parsePrice(
+															StringArgumentType.getString(ctx, "price"));
+													if (price < 0) {
+														ctx.getSource().sendError(Text.literal("Price examples: 500, 25k, 700M"));
+														return 0;
+													}
+													return OrderManager.create(ctx.getSource().getPlayerOrThrow(),
+															ctx.getSource().getServer(),
+															StringArgumentType.getString(ctx, "item"),
+															IntegerArgumentType.getInteger(ctx, "amount"), price) ? 1 : 0;
+												})))))
+				.then(CommandManager.argument("query", StringArgumentType.greedyString()).executes(ctx -> {
+					ServerPlayerEntity player = ctx.getSource().getPlayerOrThrow();
+					var found = AuctionManager.findItems(StringArgumentType.getString(ctx, "query"));
+					if (found.size() != 1) {
+						ctx.getSource().sendError(Text.literal("Type the exact item name."));
+						return 0;
+					}
+					OrdersGui.open(player, new OrdersGui.View(found.get(0), false, false, 0));
 					return 1;
 				})));
 

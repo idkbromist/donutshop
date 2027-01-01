@@ -44,6 +44,10 @@ public final class MarketGenerator {
 		return VARIANT_ITEMS.contains(path) || !ItemCatalog.isHardBlacklisted(id);
 	}
 
+	static String randomName(Random r) {
+		return NAMES[r.nextInt(NAMES.length)];
+	}
+
 	public static List<Offer> market(MinecraftServer server, long seed) {
 		AuctionConfig cfg = AuctionConfig.get();
 		Random r = new Random(seed);
