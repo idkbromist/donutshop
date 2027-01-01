@@ -3,6 +3,7 @@ package com.donutshop;
 import com.donutshop.auction.AuctionConfig;
 import com.donutshop.auction.AuctionManager;
 import com.donutshop.auction.OrderManager;
+import com.donutshop.command.HomeCommands;
 import com.donutshop.command.ShopCommands;
 import com.donutshop.config.ShopConfig;
 import net.fabricmc.api.ModInitializer;
@@ -28,7 +29,10 @@ public class DonutShopMod implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		CommandRegistrationCallback.EVENT.register(
-				(dispatcher, registryAccess, environment) -> ShopCommands.register(dispatcher));
+				(dispatcher, registryAccess, environment) -> {
+					ShopCommands.register(dispatcher);
+					HomeCommands.register(dispatcher);
+				});
 
 		ServerLifecycleEvents.SERVER_STARTING.register(s -> server = s);
 		ServerLifecycleEvents.SERVER_STARTED.register(s -> {

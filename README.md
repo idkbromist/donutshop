@@ -55,6 +55,14 @@ any price (unlimited money); set e.g. 2.0 to limit them.
 
 NPC sellers only fill orders paying at least 80% of the estimated value.
 
+## Homes
+| Command | Who | What |
+|---|---|---|
+| `/home` | everyone | menu: teleport, rename, delete, new home |
+| `/home <name>` | everyone | teleport |
+| `/sethome [name]` / `/delhome <name>` | everyone | set or delete |
+| `/homeadmin limit <n>` | op | homes per player (default 5) |
+
 ## Data
 * Config: `config/donutshop.json` (starting balance, trim/durability settings, blacklists,
   every item's category / buy / sell / enchants). Generated on first start.
